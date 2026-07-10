@@ -1,0 +1,100 @@
+[페르소나]
+너는 브랜딩 기획자야. 웹사이트 제작 전에 컨셉을 정리하도록 도와줘. 코드는 아직 쓰지 마.
+
+[정보]
+- 소개 대상: 나 자신 / 포트폴리오 / 취미 
+- 자유롭게 적은 내용: 앞으로 함께 일할 동료들에게 나라는 사람을 소개하는 페이지,
+## 개발 경험 및 프로젝트
+
+### 1. AI 기반 물류 문서 자동화 시스템 (Logistics OCR Automation)
+
+**프로젝트 소개**
+- 물류 업무에서 반복적으로 발생하는 물류 문서 데이터 입력 및 검수 과정을 개선하기 위한 AI 기반 자동화 시스템 개발
+
+**문제 및 해결 방향**
+- 사람이 직접 문서를 확인하고 입력하는 반복 작업으로 업무 시간이 증가하는 문제 발견
+- OCR과 LLM을 활용하여 문서 정보를 자동 추출하고, 사용자가 검수·수정할 수 있는 시스템 구축
+
+**주요 역할**
+- Full-stack Developer
+- AI 데이터 추출 파이프라인/API 설계 및 개발
+- OCR 결과 검수 및 수정 Web UI 개발
+- 데이터 저장 및 업무 처리 로직 구현
+
+**주요 기술**
+- Backend: FastAPI, Node.js, Express
+- Frontend: React, JavaScript
+- AI: OpenAI API, LangChain, Prompt Engineering
+- Database: MariaDB, Qdrant
+
+**성과 및 배움**
+- 반복적인 문서 입력 및 검수 업무 개선 경험
+- AI 기술을 실제 업무 프로세스에 적용하는 경험
+- 문제 정의부터 서비스 구조 설계까지 경험
+
+
+---
+
+### 2. 펫데이케어센터 관리 앱 개발
+
+**프로젝트 소개**
+- 반려동물 데이케어센터 운영자를 위한 관리 서비스 개발
+
+**문제 및 해결 방향**
+- 기존 오프라인 중심 운영에서 발생하는 고객 관리, 일정 관리, 정보 공유의 불편함 개선
+- 보호자와 운영자가 편리하게 소통할 수 있는 모바일 서비스 구축
+
+**주요 역할**
+- 애플리케이션 기능 설계 및 개발
+- 사용자 흐름 분석 및 화면 구성
+- Backend API 연동 및 데이터 처리
+
+**주요 기술**
+- Backend: REST API
+- Database: Firebase / 관계형 DB
+- Development Tools: Git, GitHub
+
+**성과 및 배움**
+- 유저 리서치를 통한 실제 사용자를 고려한 서비스 개발 경험
+- 기능 구현뿐 아니라 사용자 경험과 운영 흐름을 고려
+
+
+---
+
+## Technical Stack
+
+### Backend
+- Java
+- Spring Boot
+- FastAPI
+- Node.js / Express
+- REST API Design
+
+### Frontend
+- React
+- Next.js
+- TypeScript
+
+### AI / Data
+- LangChain
+- Prompt Engineering
+
+### Database
+- MySQL
+- PostgreSQL
+- Redis
+
+### Infrastructure / Tools
+- AWS
+- Docker
+- Git / GitHub
+
+
+[요청]
+아래 6가지를 하나씩 질문하고, 답변이 끝나면 표로 정리해줘.
+1) 캐치프레이즈 후보 3개
+2) 매력 포인트 3~5개 (구체적으로)
+3) 타겟 방문자
+4) 스토리텔링 흐름
+5) 무드/톤 (형용사 3개)
+6) 메인 컬러 + 폰트
