@@ -41,53 +41,7 @@
         },
       };
     </script>
-    <style>
-      /* 부드러운 스크롤 */
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: "Noto Sans KR", sans-serif;
-        background-color: #f8fafc; /* Light Gray */
-        color: #1e293b;
-      }
-      /* 라임 그린 강조 텍스트 셀렉션 색상 */
-      ::selection {
-        background-color: #ccff00;
-        color: #0b2c30;
-      }
-      /* 테니스공 바운스 애니메이션 */
-      @keyframes bounce-ball {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0deg);
-        }
-        50% {
-          transform: translateY(-20px) rotate(180deg);
-        }
-      }
-      .tennis-bounce {
-        animation: bounce-ball 2s infinite ease-in-out;
-      }
-      /* 부드러운 그라데이션 보더 */
-      .gradient-border {
-        position: relative;
-      }
-      .gradient-border::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 1rem;
-        padding: 2px;
-        background: linear-gradient(135deg, #0b2c30, #ccff00);
-        -webkit-mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="overflow-x-hidden">
     <!-- 네비게이션 바 -->
@@ -316,14 +270,16 @@
             </h2>
             <p class="text-slate-600 leading-relaxed text-base md:text-lg">
               안녕하세요! 저는 팀원들이 느끼는 작은 피로와 병목 현상에 기민하게
-              반응하고, 이를 **AI 기술과 견고한 웹 서비스**로 명확하게 해결하길
-              좋아하는 풀스택 개발자입니다.
+              반응하고, 이를 <strong>AI 기술과 견고한 웹 서비스</strong>로
+              명확하게 해결하길 좋아하는 풀스택 개발자입니다.
             </p>
             <p class="text-slate-600 leading-relaxed text-base md:text-lg">
-              개발은 혼자만의 골방에서 하는 것이 아닌, **'서로 다른 고민을 가진
-              동료들과 호흡을 맞추는 팀 스포츠'**라고 믿습니다. 마치 테니스 복식
-              경기에서 랠리를 이어가듯, 동료의 어려운 패스를 멋진 기회로
-              연결하는 든든한 플레이를 지향합니다.
+              개발은 혼자만의 골방에서 하는 것이 아닌,
+              <strong
+                >'서로 다른 고민을 가진 동료들과 호흡을 맞추는 팀
+                스포츠'</strong
+              >라고 믿습니다. 마치 테니스 복식 경기에서 랠리를 이어가듯, 동료의
+              어려운 패스를 멋진 기회로 연결하는 든든한 플레이를 지향합니다.
             </p>
 
             <div class="pt-4 grid grid-cols-2 gap-4">

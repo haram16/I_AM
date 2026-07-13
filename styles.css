@@ -1,0 +1,45 @@
+/* 부드러운 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  background-color: #f8fafc; /* Light Gray */
+  color: #1e293b;
+}
+/* 라임 그린 강조 텍스트 셀렉션 색상 */
+::selection {
+  background-color: #ccff00;
+  color: #0b2c30;
+}
+/* 테니스공 바운스 애니메이션 */
+@keyframes bounce-ball {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+.tennis-bounce {
+  animation: bounce-ball 2s infinite ease-in-out;
+}
+/* 부드러운 그라데이션 보더 */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 2px;
+  background: linear-gradient(135deg, #0b2c30, #ccff00);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
