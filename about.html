@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>소개 & 실적 | 풀스택 AI 개발자 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (heading), Pretendard 대체용 Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              teal: {
+                900: "#0b2c30", // Deep Teal
+                800: "#114147",
+                700: "#195b63",
+                600: "#237882",
+                100: "#e1f0f2",
+              },
+              lime: {
+                400: "#ccff00", // Tennis Lime Green
+                500: "#bce600",
+                600: "#a3c700",
+              },
+            },
+            fontFamily: {
+              sans: ["Noto Sans KR", "sans-serif"],
+              heading: ["Montserrat", "Noto Sans KR", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="overflow-x-hidden">
+    <!-- 네비게이션 바 -->
+    <header
+      class="fixed top-0 left-0 w-full bg-teal-900/90 backdrop-blur-md text-white z-50 border-b border-teal-800/50"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between"
+      >
+        <!-- 로고 -->
+        <a
+          href="index.html"
+          class="flex items-center gap-2 font-heading font-extrabold text-xl tracking-tight text-white hover:text-lime-400 transition-colors"
+        >
+          <span class="text-lime-400">⚡</span> Haram
+          <span class="text-lime-400">Lee</span>
+        </a>
+
+        <!-- 데스크톱 네비게이션 (md 이상에서만 표시) -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a
+            href="index.html"
+            class="nav-link hover:text-lime-400 transition-colors pb-1"
+            >프로필</a
+          >
+          <a
+            href="about.html#about"
+            class="nav-link hover:text-lime-400 transition-colors pb-1"
+            >나의 태도</a
+          >
+          <a
+            href="about.html#selling-points"
+            class="nav-link hover:text-lime-400 transition-colors pb-1"
+            >핵심 강점</a
+          >
+          <a
+            href="about.html#projects"
+            class="nav-link hover:text-lime-400 transition-colors pb-1"
+            >프로젝트 실적</a
+          >
+          <a
+            href="cta.html"
+            class="nav-link hover:text-lime-400 transition-colors pb-1"
+            >함께하기</a
+          >
+        </nav>
+
+        <!-- 우측 버튼 영역 (커피챗 + 모바일 햄버거 버튼) -->
+        <div class="flex items-center gap-4">
+          <!-- 커피챗 제안 버튼 (모바일 스크린 크기에 따라 최적화) -->
+          <a
+            href="cta.html"
+            class="hidden sm:inline-block px-4 py-2 rounded-full bg-lime-400 text-teal-900 font-bold text-sm hover:bg-white hover:shadow-lg transition-all duration-300"
+          >
+            커피챗 제안 🎾
+          </a>
+
+          <!-- 햄버거 메뉴 토글 버튼 (md 미만 모바일에서만 표시) -->
+          <button
+            id="menu-toggle"
+            class="md:hidden p-2 text-white hover:text-lime-400 focus:outline-none"
+            aria-label="메뉴 열기"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                id="menu-icon"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 모바일 드롭다운 메뉴 (기본 hidden, 토글 시 토글됨) -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-teal-950/95 border-b border-teal-800/50 backdrop-blur-md"
+      >
+        <nav class="flex flex-col px-6 py-4 gap-4 text-base font-medium">
+          <a
+            href="index.html"
+            class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+            >프로필</a
+          >
+          <a
+            href="about.html#about"
+            class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+            >나의 태도</a
+          >
+          <a
+            href="about.html#selling-points"
+            class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+            >핵심 강점</a
+          >
+          <a
+            href="about.html#projects"
+            class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+            >프로젝트 실적</a
+          >
+          <a
+            href="cta.html"
+            class="nav-link hover:text-lime-400 transition-colors py-2 text-lime-400 font-bold"
+            >함께하기 (커피챗 🎾)</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- 기능 구현 스크립트 (body 닫히기 직전이나 헤더 아래에 추가하세요) -->
+    <script src="navbar.js"></script>
+
+    <!-- 1단계: 첫인상 (Hero Section) -->
+    <section
+      id="hero"
+      class="relative min-h-screen pt-16 flex items-center justify-center bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900 text-white overflow-hidden"
+    >
+      <!-- 배경 장식 그리드 & 반짝임 -->
+      <div
+        class="absolute inset-0 opacity-10 bg-[radial-gradient(#ccff00_1px,transparent_1px)] [background-size:24px_24px]"
+      ></div>
+      <div
+        class="absolute -top-40 -right-40 w-96 h-96 bg-lime-400/10 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-600/20 rounded-full blur-3xl"
+      ></div>
+
+      <div class="max-w-4xl mx-auto px-4 text-center z-10">
+        <!-- 뱃지 -->
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-800/80 border border-teal-700/60 text-xs font-semibold text-lime-400 mb-6 tracking-wide uppercase"
+        >
+          <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+          Full-Stack AI Engineer Portfolio
+        </div>
+
+        <!-- 캐치프레이즈 -->
+        <h1
+          class="text-3xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-8"
+        >
+          동료의 고민에서 출발해,<br class="hidden md:block" />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-300"
+            >AI 기술</span
+          >로 팀의 비효율을 걷어냅니다.
+        </h1>
+
+        <!-- 서브 메시지 (스마트함 & 프로페셔널) -->
+        <p
+          class="text-base md:text-xl text-slate-300 font-light max-w-2xl mx-auto mb-10 leading-relaxed"
+        >
+          어려운 기술을 자랑하는 것을 넘어, 비즈니스 실무에 적용하여 임팩트를
+          만드는 실전형 풀스택 엔지니어입니다. 동료의 가려운 곳을 긁어주는
+          든든한 동반자가 되겠습니다.
+        </p>
+
+        <!-- CTA 버튼들 -->
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <a
+            href="#about"
+            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-lime-400 text-teal-900 font-extrabold text-base hover:bg-lime-500 hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg shadow-lime-400/20 flex items-center justify-center gap-2"
+          >
+            나의 태도 알아보기 <i data-lucide="arrow-down" class="w-5 h-5"></i>
+          </a>
+          <a
+            href="#projects"
+            class="w-full sm:w-auto px-8 py-4 rounded-xl bg-teal-800/60 border border-teal-700 text-white font-bold text-base hover:bg-teal-800 hover:text-lime-400 transition-all duration-200 flex items-center justify-center gap-2"
+          >
+            프로젝트 증명 보기 <i data-lucide="code" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 아래로 스크롤 안내 -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 opacity-70"
+      >
+        <span class="text-xs uppercase tracking-widest text-slate-400"
+          >Scroll</span
+        >
+        <i
+          data-lucide="chevron-down"
+          class="w-5 h-5 animate-bounce text-lime-400"
+        ></i>
+      </div>
+    </section>
+
+    <!-- 2단계: 나의 태도 (About Me) -->
+    <section
+      id="about"
+      class="py-24 bg-slate-50 border-b border-slate-200 relative overflow-hidden"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- 왼쪽: 테니스 & 성장 모티브 그래픽 컴포넌트 -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div
+              class="relative w-full max-w-sm p-6 bg-white rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center text-center"
+            >
+              <!-- 테니스 아이콘 데코레이션 -->
+              <div
+                class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mb-6 relative"
+              >
+                <svg
+                  class="w-12 h-12 text-teal-800"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M6 12A6 6 0 0 1 18 12" />
+                  <path d="M12 6A6 6 0 0 1 12 18" />
+                </svg>
+                <!-- 튀어오르는 작은 테니스공 -->
+                <span
+                  class="absolute -top-1 -right-1 w-6 h-6 bg-lime-400 rounded-full flex items-center justify-center text-xs font-bold shadow-md tennis-bounce"
+                  >🎾</span
+                >
+              </div>
+
+              <h3 class="font-heading font-bold text-xl text-teal-900 mb-2">
+                지치지 않는 긍정 엔진
+              </h3>
+              <p class="text-sm text-slate-500 mb-6">
+                "매주 2회, 테니스 코트에서 한계를 돌파하며 다져진 탄탄한
+                회복탄력성이 저의 가장 든든한 무기입니다."
+              </p>
+
+              <!-- 스탯 게이지 (위트 있는 소프트 스킬) -->
+              <div class="w-full space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>끈기와 회복탄력성 (Resilience)</span>
+                    <span class="text-teal-700">99%</span>
+                  </div>
+                  <div
+                    class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="bg-lime-400 h-full rounded-full"
+                      style="width: 99%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>동료 친화력 (Affinity)</span>
+                    <span class="text-teal-700">95%</span>
+                  </div>
+                  <div
+                    class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="bg-teal-700 h-full rounded-full"
+                      style="width: 95%"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>지식 공유 성향 (Collaboration)</span>
+                    <span class="text-teal-700">90%</span>
+                  </div>
+                  <div
+                    class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="bg-teal-600 h-full rounded-full"
+                      style="width: 90%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 스토리 메시지 -->
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold"
+            >
+              ABOUT ME
+            </div>
+            <h2
+              class="text-3xl md:text-4xl font-bold tracking-tight text-teal-900 leading-tight"
+            >
+              "스마트하게 해결하고,<br class="hidden md:block" />
+              과정은 따뜻하고 유쾌하게 채웁니다."
+            </h2>
+            <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+              안녕하세요! 저는 팀원들이 느끼는 작은 피로와 병목 현상에 기민하게
+              반응하고, 이를 <strong>AI 기술과 견고한 웹 서비스</strong>로
+              명확하게 해결하길 좋아하는 풀스택 개발자입니다.
+            </p>
+            <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+              개발은 혼자만의 골방에서 하는 것이 아닌,
+              <strong
+                >'서로 다른 고민을 가진 동료들과 호흡을 맞추는 팀
+                스포츠'</strong
+              >라고 믿습니다. 마치 테니스 복식 경기에서 랠리를 이어가듯, 동료의
+              어려운 패스를 멋진 기회로 연결하는 든든한 플레이를 지향합니다.
+            </p>
+
+            <div class="pt-4 grid grid-cols-2 gap-4">
+              <div
+                class="p-4 bg-white rounded-xl border border-slate-100 shadow-sm"
+              >
+                <span class="text-3xl">🎾</span>
+                <h4 class="font-bold text-teal-900 mt-2 text-sm">
+                  주 2회 테니스 루틴
+                </h4>
+                <p class="text-xs text-slate-500 mt-1">
+                  부족함을 웃어넘기며 끝끝내 성장해내는 끈기 배양
+                </p>
+              </div>
+              <div
+                class="p-4 bg-white rounded-xl border border-slate-100 shadow-sm"
+              >
+                <span class="text-3xl">🤝</span>
+                <h4 class="font-bold text-teal-900 mt-2 text-sm">
+                  지식 공유 & 성장
+                </h4>
+                <p class="text-xs text-slate-500 mt-1">
+                  좋은 발견을 정리해 팀 위키와 세미나에 환원하는 즐거움
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 매력 포인트 카드 섹션 (Selling Points) -->
+    <section id="selling-points" class="py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span
+            class="text-xs uppercase tracking-widest text-slate-400 font-bold"
+            >Key Strengths</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold text-teal-900 mt-2">
+            제가 팀에 가져다 줄 4가지 가치
+          </h2>
+          <p class="text-slate-500 mt-3">
+            기술적 전문성(Hard Skill)과 협업 리더십(Soft Skill)을 모두 겸비해
+            최상의 시너지를 만들어냅니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- 강점 1 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-900/10 hover:shadow-xl hover:bg-teal-900 hover:text-white transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-teal-900 group-hover:bg-lime-400 text-lime-400 group-hover:text-teal-900 rounded-xl flex items-center justify-center mb-6 transition-colors"
+            >
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-3">AI 기반 비효율 자동화 역량</h3>
+            <p
+              class="text-slate-500 group-hover:text-slate-300 text-sm leading-relaxed"
+            >
+              단순 웹 구축을 넘어 OCR, LLM 등의 스마트 기술을 워크플로우에
+              녹여내어 물류, 행정 등의 거대한 비효율을 자동화하고 실무의 질을
+              개선합니다.
+            </p>
+          </div>
+
+          <!-- 강점 2 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-900/10 hover:shadow-xl hover:bg-teal-900 hover:text-white transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-teal-900 group-hover:bg-lime-400 text-lime-400 group-hover:text-teal-900 rounded-xl flex items-center justify-center mb-6 transition-colors"
+            >
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-3">높은 친화력과 조율 감각</h3>
+            <p
+              class="text-slate-500 group-hover:text-slate-300 text-sm leading-relaxed"
+            >
+              새로운 문화와 프로젝트 환경에 거부감 없이 적응합니다. 타 직군과의
+              대화를 즐겨하며 복잡한 생각의 매듭을 스마트하게 풀어 하나의
+              이정표로 만듭니다.
+            </p>
+          </div>
+
+          <!-- 강점 3 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-900/10 hover:shadow-xl hover:bg-teal-900 hover:text-white transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-teal-900 group-hover:bg-lime-400 text-lime-400 group-hover:text-teal-900 rounded-xl flex items-center justify-center mb-6 transition-colors"
+            >
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-3">포기 없는 탄탄한 회복탄력성</h3>
+            <p
+              class="text-slate-500 group-hover:text-slate-300 text-sm leading-relaxed"
+            >
+              버그나 기획 변경의 고비를 만나더라도 좌절하거나 찡그리지 않습니다.
+              테니스로 단련된 멘탈과 긍정 에너지를 전파하며 더 빠르게 돌파구를
+              찾아냅니다.
+            </p>
+          </div>
+
+          <!-- 강점 4 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-900/10 hover:shadow-xl hover:bg-teal-900 hover:text-white transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-teal-900 group-hover:bg-lime-400 text-lime-400 group-hover:text-teal-900 rounded-xl flex items-center justify-center mb-6 transition-colors"
+            >
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-3">함께 자라기의 즐거움 실천</h3>
+            <p
+              class="text-slate-500 group-hover:text-slate-300 text-sm leading-relaxed"
+            >
+              동료의 고민에 적극적으로 공감하고 유용한 기술 트렌드나 팁을 먼저
+              발견해 아낌없이 나눕니다. 함께 소통하며 다같이 자극받는 '러닝
+              메이트'가 되어 드립니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3단계: 증명 (Projects & Tech Stack) -->
+    <section id="projects" class="py-24 bg-teal-900 text-white relative">
+      <div
+        class="absolute inset-0 opacity-5 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"
+      ></div>
+
+      <div class="max-w-6xl mx-auto px-4 z-10 relative">
+        <div
+          class="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6"
+        >
+          <div>
+            <span
+              class="text-xs uppercase tracking-widest text-lime-400 font-bold"
+              >Proof of Skills</span
+            >
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2">
+              비효율은 빼고, 가치는 더하고
+            </h2>
+          </div>
+          <p class="text-slate-300 max-w-md text-sm md:text-base">
+            동료와 사용자의 진짜 아픔을 파악해 설계한 핵심 아키텍처와
+            제품들입니다. 단순히 기능의 조합이 아닌, '해결'에 집중한 프로젝트를
+            확인하세요.
+          </p>
+        </div>
+
+        <!-- 프로젝트 카드 영역 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+          <!-- 프로젝트 1: 물류 OCR Automation -->
+          <div
+            class="bg-teal-800/60 border border-teal-700/50 rounded-2xl p-6 md:p-8 hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="px-3 py-1 bg-lime-400 text-teal-900 font-bold rounded-full text-xs"
+                  >AI & 풀스택 해결</span
+                >
+                <span class="text-slate-400 text-xs">2025.10 - 2025.12</span>
+              </div>
+              <h3
+                class="text-2xl font-bold mb-3 hover:text-lime-400 transition-colors"
+              >
+                물류 문서 자동화 (OCR + LLM) 시스템
+              </h3>
+              <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                수작업으로 입력하던 수백 장의 물류 양식을 비정형 OCR 모델과 LLM
+                가공 파이프라인을 연계해 디지털 데이터로 자동 완결하는
+                시스템입니다. 비효율 가득했던 단순 업무가 획기적으로
+                개선되었습니다.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >Python</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >React</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >OCR Pipeline</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >LLM API</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >FastAPI</span
+                >
+              </div>
+            </div>
+            <button
+              onclick="openProjectModal('ocr')"
+              class="w-full py-3 rounded-lg bg-teal-700 hover:bg-lime-400 hover:text-teal-900 transition-colors duration-200 font-bold text-sm flex items-center justify-center gap-2"
+            >
+              자세히 들여다보기
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- 프로젝트 2: 펫데이케어센터 관리 앱 -->
+          <div
+            class="bg-teal-800/60 border border-teal-700/50 rounded-2xl p-6 md:p-8 hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span
+                  class="px-3 py-1 bg-lime-400 text-teal-900 font-bold rounded-full text-xs"
+                  >유저 피드백 기반 개발</span
+                >
+                <span class="text-slate-400 text-xs">2025.04 - 2025.08</span>
+              </div>
+              <h3
+                class="text-2xl font-bold mb-3 hover:text-lime-400 transition-colors"
+              >
+                펫데이케어센터 스마트 케어 앱
+              </h3>
+              <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                실제 현장 스태프와 견주들의 고충을 청취하여 개발된 반려견 돌봄
+                플랫폼입니다. 동료 개발자들과 디자이너의 협업 아이디어를 조율해
+                간편 알림장과 케어 리포팅 시스템을 완성했습니다.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >React Native</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >Node.js</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >GraphQL</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >PostgreSQL</span
+                >
+                <span
+                  class="px-2.5 py-1 rounded bg-teal-950 text-slate-300 text-xs font-semibold"
+                  >WebSockets</span
+                >
+              </div>
+            </div>
+            <button
+              onclick="openProjectModal('pet')"
+              class="w-full py-3 rounded-lg bg-teal-700 hover:bg-lime-400 hover:text-teal-900 transition-colors duration-200 font-bold text-sm flex items-center justify-center gap-2"
+            >
+              자세히 들여다보기
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 기술 스택 빌더 보드 -->
+        <div class="bg-teal-950/60 rounded-3xl p-8 border border-teal-800/50">
+          <h3 class="text-xl font-bold mb-6 text-center text-lime-400">
+            어떤 기술로 어떻게 시너지를 낼까요?
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div
+              class="p-4 bg-teal-900/40 rounded-xl border border-teal-800/40"
+            >
+              <h4 class="font-bold text-lime-400 mb-3 flex items-center gap-2">
+                <i data-lucide="code-2" class="w-4 h-4"></i> Front-End
+              </h4>
+              <ul class="space-y-2 text-slate-300">
+                <li>• HTML5 / CSS3 / ES6+ JavaScript</li>
+                <li>• React.js / Next.js / Vue.js</li>
+                <li>• Tailwind CSS / Styled Components</li>
+                <li>• 디자인 시스템 및 컴포넌트 설계 우수</li>
+              </ul>
+            </div>
+
+            <div
+              class="p-4 bg-teal-900/40 rounded-xl border border-teal-800/40"
+            >
+              <h4 class="font-bold text-lime-400 mb-3 flex items-center gap-2">
+                <i data-lucide="server" class="w-4 h-4"></i> Back-End & Infra
+              </h4>
+              <ul class="space-y-2 text-slate-300">
+                <li>• Node.js / Express / NestJS</li>
+                <li>• Python / FastAPI / Django</li>
+                <li>• PostgreSQL / MongoDB / Redis</li>
+                <li>• AWS / Docker / Docker-Compose</li>
+              </ul>
+            </div>
+
+            <div
+              class="p-4 bg-teal-900/40 rounded-xl border border-teal-800/40"
+            >
+              <h4 class="font-bold text-lime-400 mb-3 flex items-center gap-2">
+                <i data-lucide="brain" class="w-4 h-4"></i> AI & Collaboration
+              </h4>
+              <ul class="space-y-2 text-slate-300">
+                <li>• OpenAI / LangChain 기반 애플리케이션</li>
+                <li>• OCR / HuggingFace 임베딩 파이프라인</li>
+                <li>• Git / Github Actions (CI/CD)</li>
+                <li>• 피그마 소통 및 슬랙/노션 워크플로우</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-teal-900 text-slate-400 py-12 border-t border-teal-800">
+      <div
+        class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6 text-sm"
+      >
+        <div
+          class="flex items-center gap-2 font-heading font-extrabold text-white"
+        >
+          <span class="text-lime-400">⚡</span> DEEP TEAL
+        </div>
+        <div>
+          &copy; 2026. All rights reserved. 동료를 생각하는 스마트 풀스택 AI
+          엔지니어.
+        </div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-white transition-colors">위로 가기</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 프로젝트 상세 보기 모달 -->
+    <div
+      id="project-modal"
+      class="fixed inset-0 bg-slate-900/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative"
+      >
+        <button
+          onclick="closeProjectModal()"
+          class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors"
+        >
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div id="modal-content">
+          <!-- 동적으로 바인딩 됨 -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Lucide 아이콘 초기화
+      lucide.createIcons();
+
+      // 프로젝트 정보 사전 정의
+      const projectData = {
+        ocr: {
+          title: "물류 문서 자동화 (OCR + LLM) 시스템",
+          period: "2025.10 - 2025.12",
+          role: "풀스택 엔지니어 및 파이프라인 설계 (기여도 100%)",
+          bg: "물류창고에서 매일 입출고되는 수만 장의 비정형 문서가 수작업으로 처리되어 데이터 정합성 실패 및 처리 속도 저하를 야기하고 있었습니다.",
+          sol: "비정형 OCR 엔진(Tesseract + 커스텀 전처리)과 GPT-4 API를 활용한 스마트 리파이닝 모듈을 하이브리드로 결합하여 데이터 변환 에러율을 95% 이상 감소시켰으며, React 기반의 간편한 오입력 모니터링 UI를 제공해 누구나 손쉽게 검수하게 하였습니다.",
+          impact:
+            "인적 리소스 투입량 주당 18시간 단축, 프로세스 투명화로 물류 오처리 보고가 현저히 감소하는 임팩트를 냈습니다.",
+        },
+        pet: {
+          title: "펫데이케어센터 스마트 케어 앱",
+          period: "2025.04 - 2025.08",
+          role: "프론트엔드 및 실시간 동기화 모듈 개발 (기여도 70%)",
+          bg: "기존의 센터 관리는 수기 알림장이나 카카오톡 대화방을 혼선하여 사용하여, 위급 상황 파악 및 영양/놀이 등 상태 보고 누락이 잦았습니다.",
+          sol: "실시간 웹소켓을 적용한 즉각 알림방 기능과, 보호자가 안심할 수 있는 '활동 타임라인 리포팅'을 모바일 친화적으로 구현했습니다. 복잡한 요구사항을 디자인팀, 기획팀과 유기적인 피드백으로 정밀 조율했습니다.",
+          impact:
+            "실제 배포 후 파트너 데이케어 가입자들의 이용 유지율 35% 증가, 센터 스태프 편의 평점 4.8점(5점 만점)을 달성했습니다.",
+        },
+      };
+
+      // 프로젝트 상세 모달 열기
+      function openProjectModal(key) {
+        const data = projectData[key];
+        const modal = document.getElementById("project-modal");
+        const content = document.getElementById("modal-content");
+
+        content.innerHTML = `
+        <div class="text-xs uppercase tracking-widest text-teal-600 font-bold mb-1">${data.period}</div>
+        <h3 class="text-2xl font-black text-teal-900 mb-4 leading-tight">${data.title}</h3>
+        
+        <div class="p-4 bg-teal-50 rounded-xl mb-6 text-sm">
+          <span class="font-bold text-teal-900">수행 역할:</span> ${data.role}
+        </div>
+
+        <div class="space-y-4 text-slate-600 text-sm md:text-base">
+          <div>
+            <h4 class="font-bold text-teal-900 flex items-center gap-1.5 mb-1 text-sm md:text-base">
+              <span class="text-lime-500">Q.</span> 비즈니스/실무의 비효율이 무엇이었나요?
+            </h4>
+            <p class="leading-relaxed pl-5">${data.bg}</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-teal-900 flex items-center gap-1.5 mb-1 text-sm md:text-base">
+              <span class="text-lime-500">A.</span> 어떻게 기술적으로 걷어냈나요?
+            </h4>
+            <p class="leading-relaxed pl-5">${data.sol}</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-teal-900 flex items-center gap-1.5 mb-1 text-sm md:text-base">
+              <span class="text-lime-500">🏆</span> 어떤 성과를 함께 이루었나요?
+            </h4>
+            <p class="leading-relaxed pl-5 font-medium text-teal-900">${data.impact}</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-end gap-3">
+          <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+            닫기
+          </button>
+        </div>
+      `;
+
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        lucide.createIcons();
+      }
+
+      // 프로젝트 상세 모달 닫기
+      function closeProjectModal() {
+        document.getElementById("project-modal").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    </script>
+  </body>
+</html>
