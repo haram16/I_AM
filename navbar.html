@@ -1,0 +1,114 @@
+<!-- 네비게이션 바 -->
+<header
+  class="fixed top-0 left-0 w-full bg-teal-900/90 backdrop-blur-md text-white z-50 border-b border-teal-800/50"
+>
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <!-- 로고 -->
+    <a
+      href="index.html"
+      class="flex items-center gap-2 font-heading font-extrabold text-xl tracking-tight text-white hover:text-lime-400 transition-colors"
+    >
+      <span class="text-lime-400">⚡</span> Haram
+      <span class="text-lime-400">Lee</span>
+    </a>
+
+    <!-- 데스크톱 네비게이션 (md 이상에서만 표시) -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a
+        href="index.html"
+        class="nav-link hover:text-lime-400 transition-colors pb-1"
+        >프로필</a
+      >
+      <a
+        href="about.html#about"
+        class="nav-link hover:text-lime-400 transition-colors pb-1"
+        >나의 태도</a
+      >
+      <a
+        href="about.html#selling-points"
+        class="nav-link hover:text-lime-400 transition-colors pb-1"
+        >핵심 강점</a
+      >
+      <a
+        href="about.html#projects"
+        class="nav-link hover:text-lime-400 transition-colors pb-1"
+        >프로젝트 실적</a
+      >
+      <a
+        href="cta.html"
+        class="nav-link hover:text-lime-400 transition-colors pb-1"
+        >함께하기</a
+      >
+    </nav>
+
+    <!-- 우측 버튼 영역 (커피챗 + 모바일 햄버거 버튼) -->
+    <div class="flex items-center gap-4">
+      <!-- 커피챗 제안 버튼 (모바일 스크린 크기에 따라 최적화) -->
+      <a
+        href="cta.html"
+        class="hidden sm:inline-block px-4 py-2 rounded-full bg-lime-400 text-teal-900 font-bold text-sm hover:bg-white hover:shadow-lg transition-all duration-300"
+      >
+        커피챗 제안 🎾
+      </a>
+
+      <!-- 햄버거 메뉴 토글 버튼 (md 미만 모바일에서만 표시) -->
+      <button
+        id="menu-toggle"
+        class="md:hidden p-2 text-white hover:text-lime-400 focus:outline-none"
+        aria-label="메뉴 열기"
+      >
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            id="menu-icon"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 모바일 드롭다운 메뉴 (기본 hidden, 토글 시 토글됨) -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-teal-950/95 border-b border-teal-800/50 backdrop-blur-md"
+  >
+    <nav class="flex flex-col px-6 py-4 gap-4 text-base font-medium">
+      <a
+        href="index.html"
+        class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+        >프로필</a
+      >
+      <a
+        href="about.html#about"
+        class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+        >나의 태도</a
+      >
+      <a
+        href="about.html#selling-points"
+        class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+        >핵심 강점</a
+      >
+      <a
+        href="about.html#projects"
+        class="nav-link hover:text-lime-400 transition-colors py-2 border-b border-teal-800/30"
+        >프로젝트 실적</a
+      >
+      <a
+        href="cta.html"
+        class="nav-link hover:text-lime-400 transition-colors py-2 text-lime-400 font-bold"
+        >함께하기 (커피챗 🎾)</a
+      >
+    </nav>
+  </div>
+</header>
+
+<!-- 기능 구현 스크립트 (body 닫히기 직전이나 헤더 아래에 추가하세요) -->
+<script src="navbar.js"></script>
